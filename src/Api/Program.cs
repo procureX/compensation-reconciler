@@ -1,4 +1,13 @@
+using CompensationReconciler.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? "Server=localhost,1433;Database=ContributionReconciler;User Id=sa;Password=ChangeMe!StrongPass123;TrustServerCertificate=True;";
+
+builder.Services.AddDbContext<ReconcilerDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
